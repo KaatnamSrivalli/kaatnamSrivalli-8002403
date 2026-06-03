@@ -1,0 +1,187 @@
+/* ==========================
+   Universal Selector
+========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================
+   Body Styles
+========================== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f0f0f0 url("background.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: #333333;
+    padding: 20px;
+}
+
+/* ==========================
+   Header Styles
+========================== */
+#mainHeader {
+    background: linear-gradient(to right, #007BFF, #00C6FF);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ==========================
+   H2 Element Selector
+========================== */
+h2 {
+    color: #0056b3;
+    margin: 15px 0;
+}
+
+/* ==========================
+   Event Card Class Selector
+========================== */
+.eventCard {
+    background: rgba(255,255,255,0.9);
+    border: 2px solid #007BFF;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+/* ==========================
+   Grouping Selector
+========================== */
+h3, p {
+    margin-bottom: 10px;
+}
+
+/* ==========================
+   CTA Button
+========================== */
+.cta-button {
+    background-color: #007BFF;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+}
+
+/* ==========================
+   Typography
+========================== */
+p {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    text-align: justify;
+    text-transform: capitalize;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+
+/* ==========================
+   Navigation Menu
+========================== */
+.navMenu {
+    list-style-type: none;
+}
+
+.navMenu li {
+    display: inline-block;
+    margin: 10px;
+    padding: 5px;
+}
+
+/* ==========================
+   Link Styling
+========================== */
+a:link {
+    color: white;
+    text-decoration: none;
+}
+
+a:visited {
+    color: lightgray;
+}
+
+a:hover {
+    color: yellow;
+}
+
+a:active {
+    color: red;
+}
+
+/* ==========================
+   Table Styling
+========================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #007BFF;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* ==========================
+   Form Outline
+========================== */
+.selectedField:focus {
+    outline: 3px solid orange;
+}
+
+/* ==========================
+   Visibility vs Display
+========================== */
+.hiddenBox {
+    visibility: hidden;
+}
+
+.noneBox {
+    display: none;
+}
+
+/* ==========================
+   Multi Column Layout
+========================== */
+.news {
+    column-count: 2;
+    column-gap: 30px;
+    column-rule: 1px solid gray;
+    margin-top: 20px;
+}
+
+/* ==========================
+   Responsive Design
+========================== */
+@media screen and (max-width: 768px) {
+
+    .navMenu li {
+        display: block;
+        margin: 10px 0;
+    }
+
+    body {
+        font-size: 14px;
+    }
+
+    img {
+        width: 80%;
+        height: auto;
+    }
+
+    .eventCard {
+        width: 95%;
+    }
+}

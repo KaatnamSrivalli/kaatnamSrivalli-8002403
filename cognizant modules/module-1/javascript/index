@@ -1,0 +1,7 @@
+<script src="main.js"></script>
+<div id="events"></div>
+<input type="text" id="searchBox">
+<form id="registrationForm">
+    <input type="text" name="name">
+    <button type="submit">Submit</button>
+</form>

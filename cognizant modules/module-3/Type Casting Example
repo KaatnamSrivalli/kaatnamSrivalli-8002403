@@ -1,0 +1,19 @@
+public class TypeCasting {
+    public static void main(String[] args) {
+
+        // Double to int casting
+        double decimalNumber = 45.78;
+        int intValue = (int) decimalNumber;
+
+        // Int to double casting
+        int wholeNumber = 25;
+        double doubleValue = (double) wholeNumber;
+
+        // Displaying the results
+        System.out.println("Original double value: " + decimalNumber);
+        System.out.println("Double cast to int: " + intValue);
+
+        System.out.println("Original int value: " + wholeNumber);
+        System.out.println("Int cast to double: " + doubleValue);
+    }
+}

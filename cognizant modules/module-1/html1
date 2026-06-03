@@ -1,0 +1,361 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Community Event Portal</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:20px;
+}
+
+nav{
+    background:#333;
+    padding:10px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-right:15px;
+}
+
+#welcomeBanner{
+    background:blue;
+    color:white;
+    padding:15px;
+    margin-top:10px;
+}
+
+.highlight{
+    background:yellow;
+    font-weight:bold;
+}
+
+.event-image{
+    border:3px solid black;
+    width:180px;
+    height:120px;
+    cursor:pointer;
+}
+
+form{
+    width:500px;
+    padding:15px;
+    border:1px solid #ccc;
+    margin-top:20px;
+    border-radius:8px;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:8px;
+    margin-bottom:10px;
+}
+
+button{
+    padding:10px;
+}
+
+#location{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.enlarged{
+    transform:scale(1.5);
+}
+</style>
+
+<script>
+
+window.onbeforeunload = function() {
+    return "You have unsaved changes. Are you sure you want to leave?";
+};
+
+function validatePhone(){
+    let phone=document.getElementById("phone").value;
+    let pattern=/^[0-9]{10}$/;
+
+    if(!pattern.test(phone)){
+        alert("Enter a valid 10-digit phone number");
+    }
+}
+
+function showFee(){
+    let event=document.getElementById("eventType").value;
+    let feeDisplay=document.getElementById("fee");
+
+    if(event==="Music"){
+        feeDisplay.innerHTML="Fee: ₹100";
+    }
+    else if(event==="Sports"){
+        feeDisplay.innerHTML="Fee: ₹150";
+    }
+    else if(event==="Workshop"){
+        feeDisplay.innerHTML="Fee: ₹200";
+    }
+    else{
+        feeDisplay.innerHTML="";
+    }
+
+    localStorage.setItem("preferredEvent",event);
+}
+
+function submitForm(){
+    document.getElementById("confirmation").value =
+    "Registration Submitted Successfully!";
+}
+
+function enlargeImage(img){
+    img.classList.toggle("enlarged");
+}
+
+function countChars(){
+    let text=document.getElementById("feedback").value;
+    document.getElementById("charCount").innerHTML =
+    "Characters: " + text.length;
+}
+
+function videoReady(){
+    document.getElementById("videoStatus").innerHTML =
+    "Video ready to play";
+}
+
+function loadPreference(){
+    let saved=localStorage.getItem("preferredEvent");
+
+    if(saved){
+        document.getElementById("eventType").value=saved;
+        showFee();
+    }
+}
+
+function clearStorage(){
+    localStorage.clear();
+    sessionStorage.clear();
+    alert("Preferences Cleared");
+}
+
+function findLocation(){
+
+    const options={
+        enableHighAccuracy:true,
+        timeout:5000,
+        maximumAge:0
+    };
+
+    navigator.geolocation.getCurrentPosition(
+        success,
+        error,
+        options
+    );
+
+    function success(position){
+        document.getElementById("location").innerHTML=
+        "Latitude: " + position.coords.latitude +
+        "<br>Longitude: " + position.coords.longitude;
+    }
+
+    function error(err){
+        switch(err.code){
+            case err.PERMISSION_DENIED:
+                alert("Permission denied");
+                break;
+            case err.TIMEOUT:
+                alert("Location request timed out");
+                break;
+            default:
+                alert("Unable to retrieve location");
+        }
+    }
+}
+</script>
+
+</head>
+
+<body onload="loadPreference()">
+
+<!-- Navigation -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#events">Events</a>
+    <a href="#contact">Contact</a>
+    <a href="help.html" target="_blank">Help</a>
+</nav>
+
+<!-- Main -->
+<section id="home">
+
+<div id="welcomeBanner">
+    Welcome Resident!
+    <span style="color:red;font-weight:bold;">
+        Special Offer: Free Entry for First 50 Registrations
+    </span>
+</div>
+
+<p class="highlight">
+    Community engagement makes our city stronger.
+</p>
+
+</section>
+
+<section id="events">
+<h2>Community Event Gallery</h2>
+
+<table border="1">
+    <tr>
+        <td>
+            <img src="event1.jpg" alt="Music Event"
+            title="Music Festival"
+            class="event-image"
+            ondblclick="enlargeImage(this)">
+            <br>
+            Music Festival
+        </td>
+
+        <td>
+            <img src="event2.jpg" alt="Sports Event"
+            title="Sports Meet"
+            class="event-image"
+            ondblclick="enlargeImage(this)">
+            <br>
+            Sports Meet
+        </td>
+
+        <td>
+            <img src="event3.jpg" alt="Workshop"
+            title="Workshop"
+            class="event-image"
+            ondblclick="enlargeImage(this)">
+            <br>
+            Technology Workshop
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <img src="event4.jpg" alt="Dance"
+            title="Dance Event"
+            class="event-image"
+            ondblclick="enlargeImage(this)">
+            <br>
+            Dance Competition
+        </td>
+
+        <td>
+            <img src="event5.jpg" alt="Art Show"
+            title="Art Exhibition"
+            class="event-image"
+            ondblclick="enlargeImage(this)">
+            <br>
+            Art Exhibition
+        </td>
+
+        <td>
+            <img src="event6.jpg" alt="Food Festival"
+            title="Food Festival"
+            class="event-image"
+            ondblclick="enlargeImage(this)">
+            <br>
+            Food Festival
+        </td>
+    </tr>
+</table>
+</section>
+
+<section id="contact">
+
+<h2>Event Registration Form</h2>
+
+<form>
+
+<label>Name</label>
+<input type="text"
+id="name"
+placeholder="Enter your name"
+required
+autofocus>
+
+<label>Email</label>
+<input type="email"
+placeholder="Enter email"
+required>
+
+<label>Phone</label>
+<input type="text"
+id="phone"
+onblur="validatePhone()"
+placeholder="10-digit phone number">
+
+<label>Date</label>
+<input type="date" required>
+
+<label>Event Type</label>
+<select id="eventType" onchange="showFee()">
+    <option value="">Select Event</option>
+    <option value="Music">Music</option>
+    <option value="Sports">Sports</option>
+    <option value="Workshop">Workshop</option>
+</select>
+
+<p id="fee"></p>
+
+<label>Message</label>
+<textarea rows="4"
+placeholder="Enter your message"></textarea>
+
+<label>Feedback</label>
+<textarea id="feedback"
+onkeyup="countChars()"
+placeholder="Type feedback"></textarea>
+
+<p id="charCount">Characters: 0</p>
+
+<button type="button"
+onclick="submitForm()">
+Submit Registration
+</button>
+
+<br><br>
+
+<output id="confirmation"></output>
+
+</form>
+
+<h2>Event Promo Video</h2>
+
+<video width="400" controls oncanplay="videoReady()">
+    <source src="promo.mp4" type="video/mp4">
+</video>
+
+<p id="videoStatus"></p>
+
+<h2>User Preferences</h2>
+
+<button onclick="clearStorage()">
+Clear Preferences
+</button>
+
+<h2>Nearby Events</h2>
+
+<button onclick="findLocation()">
+Find Nearby Events
+</button>
+
+<div id="location"></div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <hr>
+    <p>&copy; 2026 Local Community Event Portal</p>
+</footer>
+
+</body>
+</html>
+```
